@@ -4,17 +4,17 @@ Welcome to the official documentation for **pentlog**.
 
 ## 📖 Table of Contents
 
-- [Getting Started](#-getting-started)
-- [Core Concepts](#-core-concepts)
-- [User Guide](#-user-guide)
-- [AI Analysis](#-ai-analysis)
-- [Reporting](#-reporting)
-- [Archiving](#-archiving)
-- [Crash Recovery](#-crash-recovery)
-- [Advanced Configuration](#️-advanced-configuration)
-- [Storage Layout](#-storage-layout)
+*   [Getting Started](#-getting-started)
+*   [Core Concepts](#-core-concepts)
+*   [User Guide](#-user-guide)
+*   [AI Analysis](#-ai-analysis)
+*   [Reporting](#-reporting)
+*   [Archiving](#-archiving)
+*   [Crash Recovery](#-crash-recovery)
+*   [Advanced Configuration](#️-advanced-configuration)
+*   [Storage Layout](#-storage-layout)
 
----
+***
 
 ## 🚀 Getting Started
 
@@ -35,9 +35,9 @@ pentlog create
 
 When you run `pentlog create`, select a context mode:
 
-- **Client Mode**: Full professional engagement (Client, Engagement, Scope, Phase)
-- **Exam/Lab Mode**: Certifications & CTFs (Exam Name, Target IP)
-- **Log Only Mode**: Quick logging (Project Name only)
+*   **Client Mode**: Full professional engagement (Client, Engagement, Scope, Phase)
+*   **Exam/Lab Mode**: Certifications & CTFs (Exam Name, Target IP)
+*   **Log Only Mode**: Quick logging (Project Name only)
 
 ### 3. Start Recording
 
@@ -53,11 +53,12 @@ pentlog search       # Find commands across all sessions
 pentlog export       # Generate Markdown/HTML reports
 ```
 
----
+***
 
 ## 📚 Core Concepts
 
 ### Context Modes
+
 Pentlog supports different workflows depending on your needs:
 
 *   **Client Mode**: Best for professional engagements. Tracks Client, Engagement, Scope, etc.
@@ -67,6 +68,7 @@ Pentlog supports different workflows depending on your needs:
 ## 📖 User Guide
 
 ### 1. Initialize Engagement
+
 Use the `create` command to start a new logging context.
 
 ```bash
@@ -78,6 +80,7 @@ pentlog create
 ```
 
 ### 2. Enter Shell
+
 Once initialized, start a recorded shell session.
 
 ```bash
@@ -86,6 +89,7 @@ pentlog shell
 ```
 
 ### 3. Switch Phases / Targets
+
 *   **Client Mode**: Use `switch` to move between phases (e.g., recon -> exploit).
 *   **Exam/Lab Mode**: Use `switch` to quickly jump to a **New Target IP** without re-running the setup wizard.
 
@@ -100,6 +104,7 @@ pentlog switch -
 ```
 
 ### 4. Notes & Bookmarks
+
 Add timestamped notes during your session without leaving the terminal.
 
 ```bash
@@ -121,6 +126,7 @@ During a shell session, use keyboard shortcuts for rapid note/vuln entry:
 | `Ctrl+G` | Quick Vuln | Prompts for title, severity (c/h/m/l/i), and description |
 
 **Example workflow:**
+
 ```bash
 # Press Ctrl+N during shell session
 📝 Quick note: Found open port 8080
@@ -134,6 +140,7 @@ Description (optional): POST /login endpoint vulnerable to blind SQLi
 ```
 
 ### 5. Search
+
 All commands function interactively.
 
 ```bash
@@ -149,6 +156,7 @@ pentlog search "vulnerability" --regex --after 15012026
 ```
 
 ### 6. Integrity
+
 Generate SHA256 hashes of all logs for evidence integrity.
 
 ```bash
@@ -156,6 +164,7 @@ pentlog freeze
 ```
 
 ### 7. Dashboard
+
 View an interactive executive summary of your engagement logic, including evidence size, recent findings, and statistical breakdowns.
 
 ```bash
@@ -163,6 +172,7 @@ pentlog dashboard
 ```
 
 ### 8. Versioning & Updates
+
 Keep your tool up to date.
 
 ```bash
@@ -173,11 +183,12 @@ pentlog version
 pentlog update
 ```
 
----
+***
 
 ## 💾 Reporting
 
 ### Export Reports
+
 Generate structured Markdown and HTML reports from your sessions.
 
 ```bash
@@ -193,13 +204,14 @@ pentlog export acme -e incident-response
 ```
 
 ### AI Analysis
+
 Analyze your reports with AI to get a summary of the findings.
 
 #### Usage
 
 There are two ways to use the AI analysis feature:
 
-1. **Analyze an existing report:**
+1.  **Analyze an existing report:**
     ```bash
     # Summarized analysis (default)
     pentlog analyze <report_file>
@@ -208,7 +220,7 @@ There are two ways to use the AI analysis feature:
     pentlog analyze --full-report <report_file>
     ```
 
-2. **Analyze a report during export:**
+2.  **Analyze a report during export:**
     ```bash
     # Summarized analysis (default)
     pentlog export --analyze
@@ -221,9 +233,10 @@ There are two ways to use the AI analysis feature:
 
 See the [AI Analysis](#-ai-analysis) section for setup instructions.
 
----
+***
 
 ## 📊 Timeline Analysis
+
 Analyze a terminal session recording and extract a chronological timeline of commands executed and their outputs.
 
 ```bash
@@ -238,6 +251,7 @@ pentlog timeline <session_id> -o output.json
 ```
 
 ### 9. Replay
+
 Replay recorded sessions with full fidelity.
 
 ```bash
@@ -249,6 +263,7 @@ pentlog replay 1 -s 2.0
 ```
 
 ### 10. GIF Export
+
 Convert sessions to animated GIFs with high-quality rendering.
 
 ```bash
@@ -272,13 +287,14 @@ pentlog gif --cols 200 --rows 60
 ```
 
 **Features**:
-- **Resolution Selection**: Choose between 720p (1280×720) or 1080p (1920×1080)
-- **High-Quality Font**: Uses Go Mono font for crisp, professional text rendering
-- **Improved Colors**: Enhanced ANSI palette for better Kali Linux terminal rendering
-- **Multiple Modes**: Single session, merged sessions, or direct file conversion
-- **Native Rendering**: Pure Go implementation using `vt100` terminal emulator
 
----
+*   **Resolution Selection**: Choose between 720p (1280×720) or 1080p (1920×1080)
+*   **High-Quality Font**: Uses Go Mono font for crisp, professional text rendering
+*   **Improved Colors**: Enhanced ANSI palette for better Kali Linux terminal rendering
+*   **Multiple Modes**: Single session, merged sessions, or direct file conversion
+*   **Native Rendering**: Pure Go implementation using `vt100` terminal emulator
+
+***
 
 ## 🧠 AI Analysis
 
@@ -297,14 +313,14 @@ cat ~/.pentlog/ai_config.yaml
 
 ### Supported Providers
 
-- **Google Gemini** (cloud-based, requires API key)
-- **Ollama** (local LLMs, self-hosted)
+*   **Google Gemini** (cloud-based, requires API key)
+*   **Ollama** (local LLMs, self-hosted)
 
 ### Using AI Analysis
 
 See the [Reporting](#-reporting) section for AI analysis usage with `pentlog export --analyze` and `pentlog analyze`.
 
----
+***
 
 ## 💾 Archiving
 
@@ -329,12 +345,13 @@ pentlog archive list
 ```
 
 **Features**:
-- **Compression**: ZIP format for better compatibility
-- **Encryption**: Optional AES-256 password protection
-- **Selective**: Archive by Client, Engagement, or Phase
-- **Evidence Ready**: Includes auto-generated reports in archives
 
----
+*   **Compression**: ZIP format for better compatibility
+*   **Encryption**: Optional AES-256 password protection
+*   **Selective**: Archive by Client, Engagement, or Phase
+*   **Evidence Ready**: Includes auto-generated reports in archives
+
+***
 
 ## 🛡️ Crash Recovery
 
@@ -342,10 +359,10 @@ Pentlog protects your evidence from unexpected session terminations (SSH disconn
 
 ### How It Works
 
-1. **Session State Tracking**: Each session is tracked as `active`, `completed`, or `crashed`
-2. **Heartbeat Mechanism**: During recording, pentlog updates a heartbeat every 30 seconds
-3. **Stale Detection**: Sessions with no heartbeat for 5+ minutes are marked as crashed
-4. **Startup Warning**: Any pentlog command will warn you about crashed sessions
+1.  **Session State Tracking**: Each session is tracked as `active`, `completed`, or `crashed`
+2.  **Heartbeat Mechanism**: During recording, pentlog updates a heartbeat every 30 seconds
+3.  **Stale Detection**: Sessions with no heartbeat for 5+ minutes are marked as crashed
+4.  **Startup Warning**: Any pentlog command will warn you about crashed sessions
 
 ### Using Recovery
 
@@ -414,16 +431,18 @@ $ pentlog replay 42
 
 **Note**: The recovery feature marks sessions as reviewed - your TTY recordings are preserved on disk even after crashes.
 
----
+***
 
 ## ⚙️ Advanced Configuration
 
 ### Shell Completion
+
 Generate and install shell completion scripts for Zsh and Bash.
 
 ```bash
 pentlog completion
 ```
+
 Select your shell and follow the prompts.
 
 ## 📦 Storage Layout
